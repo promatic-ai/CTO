@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Handera Jurij – Haus- und Grundstücksservice Berlin</title>
+    <style>
+        /* ===== Reset & Base ===== */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            line-height: 1.6;
+            background: #fff;
+        }
+        a { text-decoration: none; color: inherit; }
+        img { max-width: 100%; height: auto; display: block; }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ===== Hero ===== */
+        .hero {
+            background: linear-gradient(135deg, #1a3c5e 0%, #2b5f8a 50%, #1a3c5e 100%);
+            color: #fff;
+            padding: 100px 0 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #e8a838, #f4c542, #e8a838);
+        }
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+        .hero .tagline {
+            font-size: 1.35rem;
+            opacity: 0.92;
+            margin-bottom: 8px;
+            font-weight: 300;
+        }
+        .hero .location-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            padding: 6px 20px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            margin-top: 16px;
+            backdrop-filter: blur(4px);
+        }
+        .hero .cta-btn {
+            display: inline-block;
+            margin-top: 36px;
+            padding: 14px 40px;
+            background: #e8a838;
+            color: #1a3c5e;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            transition: background 0.3s, transform 0.2s;
+        }
+        .hero .cta-btn:hover {
+            background: #f4c542;
+            transform: translateY(-2px);
+        }
+
+        /* ===== Section Common ===== */
+        section { padding: 70px 0; }
+        section:nth-child(even) { background: #f7f9fc; }
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1a3c5e;
+            text-align: center;
+            margin-bottom: 48px;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: #e8a838;
+            margin: 14px auto 0;
+            border-radius: 2px;
+        }
+
+        /* ===== Über Uns ===== */
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.1rem;
+            color: #555;
+        }
+        .about-content p + p { margin-top: 16px; }
+        .about-highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+            margin-top: 40px;
+        }
+        .highlight-card {
+            background: #fff;
+            padding: 28px 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        .highlight-card:hover { transform: translateY(-4px); }
+        .highlight-card .icon {
+            font-size: 2.4rem;
+            margin-bottom: 12px;
+        }
+        .highlight-card h3 {
+            font-size: 1.1rem;
+            color: #1a3c5e;
+            margin-bottom: 6px;
+        }
+        .highlight-card p { font-size: 0.9rem; color: #777; }
+
+        /* ===== Leistungen ===== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 28px;
+        }
+        .service-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 32px 24px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            border-left: 4px solid #e8a838;
+            transition: box-shadow 0.3s, transform 0.3s;
+        }
+        .service-card:hover {
+            box-shadow: 0 6px 24px rgba(0,0,0,0.1);
+            transform: translateY(-4px);
+        }
+        .service-card .icon { font-size: 2rem; margin-bottom: 12px; }
+        .service-card h3 {
+            font-size: 1.15rem;
+            color: #1a3c5e;
+            margin-bottom: 8px;
+        }
+        .service-card p { font-size: 0.95rem; color: #666; line-height: 1.5; }
+
+        /* ===== Kontakt ===== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+        .contact-info h3 {
+            font-size: 1.3rem;
+            color: #1a3c5e;
+            margin-bottom: 20px;
+        }
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+        .contact-item .icon {
+            font-size: 1.4rem;
+            min-width: 36px;
+            text-align: center;
+            color: #e8a838;
+        }
+        .contact-item .label { font-size: 0.85rem; color: #999; }
+        .contact-item .value { font-size: 1rem; color: #333; font-weight: 500; }
+        .contact-cta-box {
+            background: #1a3c5e;
+            color: #fff;
+            border-radius: 12px;
+            padding: 36px 30px;
+            text-align: center;
+        }
+        .contact-cta-box h3 {
+            color: #fff;
+            margin-bottom: 12px;
+        }
+        .contact-cta-box p { opacity: 0.85; margin-bottom: 24px; }
+        .contact-cta-box .phone-big {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #e8a838;
+            letter-spacing: 1px;
+        }
+
+        /* ===== Footer ===== */
+        footer {
+            background: #0f2538;
+            color: rgba(255,255,255,0.7);
+            text-align: center;
+            padding: 32px 0;
+            font-size: 0.9rem;
+        }
+        footer span { color: #e8a838; }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 768px) {
+            .hero { padding: 70px 0 56px; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero .tagline { font-size: 1.1rem; }
+            section { padding: 50px 0; }
+            .section-title { font-size: 1.6rem; margin-bottom: 32px; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .about-highlights { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 1.8rem; }
+            .about-highlights { grid-template-columns: 1fr; }
+            .services-grid { grid-template-columns: 1fr; }
+            .contact-cta-box .phone-big { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== Hero ===== -->
+    <header class="hero" id="home">
+        <div class="container">
+            <h1>Handera Jurij</h1>
+            <p class="tagline">Ihr zuverlässiger Haus- und Grundstücksservice in Berlin</p>
+            <p class="tagline" style="font-size:1.05rem;opacity:0.75;">Rund um Ihr Zuhause – wir kümmern uns darum.</p>
+            <span class="location-badge">📍 Berlin &amp; Umgebung</span>
+            <br>
+            <a href="#kontakt" class="cta-btn">Jetzt Kontakt aufnehmen</a>
+        </div>
+    </header>
+
+    <!-- ===== Über Uns ===== -->
+    <section id="ueber-uns">
+        <div class="container">
+            <h2 class="section-title">Über uns</h2>
+            <div class="about-content">
+                <p>
+                    <strong>Handera Jurij</strong> ist Ihr erfahrener Partner für Haus- und Grundstückspflege in Berlin.
+                    Mit langjähriger Praxis und einem Auge für Detail sorgen wir dafür, dass Ihr Eigentum stets
+                    gepflegt, sicher und einladend bleibt – innen wie außen.
+                </p>
+                <p>
+                    Ob kleine Reparaturen, regelmäßige Gartenpflege oder die komplette Instandhaltung Ihrer
+                    Immobilie – wir arbeiten zuverlässig, termintreu und mit viel handwerklichem Know-how.
+                </p>
+            </div>
+            <div class="about-highlights">
+                <div class="highlight-card">
+                    <div class="icon">✅</div>
+                    <h3>Erfahren &amp; Zuverlässig</h3>
+                    <p>Jahrelange Praxis in der Immobilienpflege</p>
+                </div>
+                <div class="highlight-card">
+                    <div class="icon">📅</div>
+                    <h3>Flexible Termine</h3>
+                    <p>Wir richten uns nach Ihrem Zeitplan</p>
+                </div>
+                <div class="highlight-card">
+                    <div class="icon">🏆</div>
+                    <h3>Qualität garantiert</h3>
+                    <p>Sorgfältige Arbeit mit hochwertigen Materialien</p>
+                </div>
+                <div class="highlight-card">
+                    <div class="icon">💬</div>
+                    <h3>Faire Preise</h3>
+                    <p>Transparente Kosten, keine versteckten Gebühren</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Leistungen ===== -->
+    <section id="leistungen">
+        <div class="container">
+            <h2 class="section-title">Unsere Leistungen</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="icon">🧹</div>
+                    <h3>Grundstücksreinigung</h3>
+                    <p>Hofreinigung, Eingangsbereiche, Gehwege und Außenflächen – regelmäßig oder nach Bedarf.</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon">🌿</div>
+                    <h3>Garten- &amp; Grünpflege</h3>
+                    <p>Rasenmähen, Hecken schneiden, Unkraut entfernen, Laub beseitigen – Ihr Grün in besten Händen.</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon">🛠️</div>
+                    <h3>Kleinreparaturen</h3>
+                    <p>Reparaturarbeiten an Zäunen, Toren, Bänken, Treppen und anderen Außenanlagen.</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon">❄️</div>
+                    <h3>Winterdienst</h3>
+                    <p>Schnee räumen und Streuen von Gehwegen, Hofeinfahrten und Parkplätzen – pünktlich und zuverlässig.</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon">🗑️</div>
+                    <h3>Entsorgung &amp; Sperrmüll</h3>
+                    <p>Fachgerechte Entsorgung von Gartenabfällen, Sperrmüll und renovierungsbedingtem Abfall.</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon">🏠</div>
+                    <h3>Fassaden- &amp; Dachreinigung</h3>
+                    <p>Schonende Reinigung von Fassaden, Dachrinnen und Dachelementen – für ein gepflegtes Erscheinungsbild.</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon">🔧</div>
+                    <h3>Hausmeisterservice</h3>
+                    <p>Regelmäßige Kontrollgänge, kleinere Instandhaltungen, Glühbirnenwechsel und mehr – alles aus einer Hand.</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon">🚚</div>
+                    <h3>Entrümpelung</h3>
+                    <p>Wohnungs- und Kellerentrümpelung sowie Räumung von Gewerbeobjekten – schnell und besenrein.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Kontakt ===== -->
+    <section id="kontakt">
+        <div class="container">
+            <h2 class="section-title">Kontakt</h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>So erreichen Sie uns</h3>
+                    <div class="contact-item">
+                        <span class="icon">📞</span>
+                        <div>
+                            <div class="label">Telefon</div>
+                            <div class="value"><a href="tel:+493043200159">030 43 20 01 59</a></div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <span class="icon">✉️</span>
+                        <div>
+                            <div class="label">E-Mail</div>
+                            <div class="value"><a href="mailto:info@handera-jurij.de">info@handera-jurij.de</a></div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <span class="icon">📍</span>
+                        <div>
+                            <div class="label">Standort</div>
+                            <div class="value">Berlin</div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <span class="icon">🕐</span>
+                        <div>
+                            <div class="label">Geschäftszeiten</div>
+                            <div class="value">Mo–Fr: 07:00 – 18:00 Uhr<br>Sa: 08:00 – 14:00 Uhr</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-cta-box">
+                    <h3>Vereinbaren Sie einen Termin</h3>
+                    <p>Rufen Sie uns an oder schreiben Sie uns – wir melden uns umgehend bei Ihnen zurück.</p>
+                    <div class="phone-big">
+                        <a href="tel:+493043200159" style="color:#e8a838;">030 43 20 01 59</a>
+                    </div>
+                    <p style="margin-top:18px;font-size:0.9rem;opacity:0.75;">
+                        Kostenlose Angebotserstellung – ganz unverbindlich.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Footer ===== -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 <span>Handera Jurij</span> – Haus- und Grundstücksservice. Alle Rechte vorbehalten.</p>
+            <p style="margin-top:6px;">Berlin | <a href="tel:+493043200159" style="color:#e8a838;">030 43 20 01 59</a></p>
+        </div>
+    </footer>
+
+</body>
+</html>
